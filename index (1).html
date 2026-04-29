@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swati Ghosh (SwatiGhosh121)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-tertiary: #21262d;
+      --border-color: #30363d;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --text-link: #58a6ff;
+      --accent-green: #3fb950;
+      --accent-green-dim: #1f6feb;
+      --badge-bg: #21262d;
+      --badge-border: #30363d;
+      --btn-bg: #21262d;
+      --btn-border: #363b42;
+      --card-bg: #161b22;
+      --card-border: #30363d;
+      --tag-bg: rgba(56, 139, 253, 0.15);
+      --tag-color: #58a6ff;
+      --modal-overlay: rgba(1, 4, 9, 0.8);
+      --shadow: 0 0 0 1px #30363d;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    a { color: var(--text-link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ─── HEADER ─── */
+    header {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 16px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-logo {
+      width: 32px; height: 32px;
+      fill: var(--text-primary);
+    }
+    .header-logo svg { width: 32px; height: 32px; fill: var(--text-primary); }
+    .header-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-primary);
+      padding: 4px;
+    }
+    .mobile-menu-btn svg { fill: var(--text-primary); }
+
+    /* ─── LAYOUT ─── */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    /* ─── SIDEBAR ─── */
+    aside.sidebar {
+      width: 296px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 82px;
+    }
+    .sidebar-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .avatar {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      object-fit: cover;
+      background: var(--bg-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .avatar-placeholder {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: linear-gradient(135deg, #1f2d3d 0%, #0d2137 50%, #1a3a5c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      font-weight: 700;
+      color: var(--text-link);
+      margin-bottom: 16px;
+      letter-spacing: -2px;
+      flex-shrink: 0;
+    }
+    .vcard-names { width: 100%; }
+    .vcard-fullname {
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+    .vcard-username {
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--text-secondary);
+    }
+    .user-profile-bio {
+      font-size: 14px;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .btn-profile {
+      display: block;
+      width: 100%;
+      padding: 5px 16px;
+      text-align: center;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: background 0.15s;
+    }
+    .btn-profile:hover { background: var(--bg-tertiary); text-decoration: none; }
+
+    .vcard-details {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    .vcard-details li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .vcard-details li svg {
+      width: 16px; height: 16px;
+      fill: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .vcard-details li a { color: var(--text-primary); }
+    .vcard-details li a:hover { color: var(--text-link); }
+
+    .skills-section h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .skills-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2em;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      font-size: 12px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    .content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* ─── NAV TABS ─── */
+    .UnderlineNav {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+    .UnderlineNav-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--accent-green);
+      cursor: pointer;
+    }
+    .UnderlineNav-item svg {
+      width: 16px; height: 16px;
+      fill: var(--text-secondary);
+    }
+    .repo-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 6px;
+      height: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 2em;
+      color: var(--text-primary);
+    }
+
+    /* ─── FILTER BAR ─── */
+    .repo-filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .local-search {
+      flex: 1;
+      min-width: 200px;
+      max-width: 320px;
+      padding: 5px 12px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+    }
+    .local-search:focus { border-color: var(--text-link); box-shadow: 0 0 0 3px rgba(88,166,255,0.15); }
+    .local-search::placeholder { color: var(--text-secondary); }
+
+    .filter-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 5px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { background: var(--bg-tertiary); }
+    .filter-btn.active {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ─── REPO GRID ─── */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .repo-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .repo-card:hover {
+      border-color: var(--text-link);
+      box-shadow: 0 0 0 1px var(--text-link);
+    }
+    .card-cover-image {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .card-cover-emoji {
+      width: 100%;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+    .repo-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .repo-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .repo-title-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .repo-title-group svg {
+      width: 16px; height: 16px;
+      fill: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .repo-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-link);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .repo-badge {
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 2em;
+      border: 1px solid var(--badge-border);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+    .repo-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.5;
+      flex: 1;
+    }
+    .repo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .topic-tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 2em;
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .repo-footer {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lang-color {
+      display: inline-block;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .lang-python { background: #3572A5; }
+    .lang-tableau { background: #E97627; }
+    .lang-jupyter { background: #DA5B0B; }
+
+    .no-results {
+      display: none;
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-secondary);
+      padding: 40px;
+      font-size: 14px;
+    }
+
+    /* ─── CONTRIBUTION GRAPH ─── */
+    .contrib-graph {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .contrib-title {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+    .graph-squares {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .graph-week {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .graph-day {
+      width: 10px; height: 10px;
+      border-radius: 2px;
+      background: var(--bg-tertiary);
+    }
+    .graph-day.level-1 { background: #0e4429; }
+    .graph-day.level-2 { background: #006d32; }
+    .graph-day.level-3 { background: #26a641; }
+    .graph-day.level-4 { background: #39d353; }
+
+    /* ─── FOOTER ─── */
+    .site-footer {
+      text-align: center;
+      padding: 24px 16px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+    .site-footer a {
+      color: var(--text-secondary);
+      margin: 0 8px;
+    }
+    .site-footer a:hover { color: var(--text-link); }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--modal-overlay);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-content {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 540px;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(1,4,9,0.5);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .modal-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+      display: flex;
+      padding: 4px;
+      border-radius: 4px;
+    }
+    .close-btn:hover { background: var(--bg-tertiary); }
+    .close-btn svg { width: 16px; height: 16px; fill: var(--text-secondary); }
+    .modal-body { padding: 20px; }
+    .modal-img {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 16px;
+      max-height: 240px;
+      object-fit: cover;
+    }
+    .modal-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    .modal-tools {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .modal-tools strong { color: var(--text-primary); }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-color);
+    }
+    .btn-cancel {
+      padding: 5px 16px;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-cancel:hover { background: var(--bg-tertiary); }
+    .btn-primary {
+      padding: 5px 16px;
+      background: #238636;
+      border: 1px solid rgba(240,246,252,0.1);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: #2ea043; text-decoration: none; }
+
+    /* ─── EDUCATION SECTION ─── */
+    .edu-section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .edu-section h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .edu-section h2 svg { width: 18px; height: 18px; fill: var(--text-secondary); }
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .edu-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .edu-school { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+    .edu-year { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+    .edu-grade {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-green);
+      white-space: nowrap;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      aside.sidebar {
+        width: 100%;
+        position: static;
+      }
+      .avatar-placeholder {
+        width: 100%;
+        height: 200px;
+        border-radius: 12px;
+        font-size: 60px;
+      }
+      .repo-grid {
+        grid-template-columns: 1fr;
+      }
+      .mobile-menu-btn { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <button class="mobile-menu-btn">
+      <svg viewBox="0 0 16 16" width="24" height="24">
+        <path d="M1 2.75A.75.75 0 011.75 2h12.5a.75.75 0 110 1.5H1.75A.75.75 0 011 2.75zm0 5A.75.75 0 011.75 7h12.5a.75.75 0 110 1.5H1.75A.75.75 0 011 7.75zM1.75 12a.75.75 0 100 1.5h12.5a.75.75 0 100-1.5H1.75z"/>
+      </svg>
+    </button>
+    <div class="header-logo">
+      <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+      </svg>
+    </div>
+    <span class="header-title">Portfolio</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="avatar-placeholder">SG</div>
+      <div class="vcard-names">
+        <h1 class="vcard-fullname">Swati Ghosh</h1>
+        <h2 class="vcard-username">SwatiGhosh121</h2>
+      </div>
+    </div>
+
+    <p class="user-profile-bio">
+      Data Analyst with experience in SQL, Python, and data visualization tools like Tableau. Skilled in data cleaning, EDA, and building dashboards to derive actionable business insights.
+    </p>
+
+    <a href="mailto:ghshswt@gmail.com" class="btn-profile">Follow / Contact</a>
+
+    <ul class="vcard-details">
+      <li>
+        <svg viewBox="0 0 16 16">
+          <path d="M11.536 3.464a5 5 0 010 7.072L8 14.07l-3.536-3.535a5 5 0 117.072-7.072v.001zm1.06 8.132a6.5 6.5 0 10-9.192 0l3.535 3.536a1.5 1.5 0 002.122 0l3.535-3.536zM8 9a2 2 0 100-4 2 2 0 000 4z"/>
+        </svg>
+        Ranchi, Jharkhand
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16">
+          <path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0114.25 13H1.75A1.75 1.75 0 010 11.25v-7.5C0 2.784.784 2 1.75 2zM1.5 3.75v.5l6.5 4.25 6.5-4.25v-.5a.25.25 0 00-.25-.25H1.75a.25.25 0 00-.25.25zM14.5 5.688L8.6 9.488a.75.75 0 01-.8 0L1.5 5.688v5.562c0 .138.112.25.25.25h12.5a.25.25 0 00.25-.25V5.688z"/>
+        </svg>
+        <a href="mailto:ghshswt@gmail.com">ghshswt@gmail.com</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16">
+          <path d="M1.75 2A1.75 1.75 0 000 3.75v.736a.75.75 0 000 .027v7.737C0 13.216.784 14 1.75 14h12.5A1.75 1.75 0 0016 12.25v-8.5A1.75 1.75 0 0014.25 2H1.75zM14.5 4.07v-.32a.25.25 0 00-.25-.25H1.75a.25.25 0 00-.25.25v.32L8 7.88l6.5-3.81zm-13 1.74l6.255 3.668a.75.75 0 00.75 0L14.5 5.81v6.44a.25.25 0 01-.25.25H1.75a.25.25 0 01-.25-.25V5.81z"/>
+        </svg>
+        <a href="tel:+919142458176">+91 9142458176</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        <a href="https://github.com/SwatiGhosh121" target="_blank">github.com/SwatiGhosh121</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16">
+          <path d="M0 1.75A.75.75 0 01.75 1h4.253c1.227 0 2.317.59 3 1.501A3.744 3.744 0 0111.006 1h4.245a.75.75 0 01.75.75v10.5a.75.75 0 01-.75.75h-4.507a2.25 2.25 0 00-1.591.659l-.622.621a.75.75 0 01-1.06 0l-.622-.621A2.25 2.25 0 005.258 13H.75a.75.75 0 01-.75-.75zm8.5 8.asu V3.75h-.5v-.004a2.25 2.25 0 00-2.25-2.25H1.5v9h3.758a3.75 3.75 0 011.992.572zM8.5 3.75V10.5a3.75 3.75 0 011.992-.572H14.5v-9h-3.5a2.25 2.25 0 00-2.25 2.25v.07z"/>
+        </svg>
+        <a href="https://www.kaggle.com/swatighosh121" target="_blank">kaggle.com/swatighosh121</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16">
+          <path d="M0 1.75A.75.75 0 01.75 1h3.5a.75.75 0 010 1.5H1.5v11h4.75a2.25 2.25 0 012.25 2.25V14h2v-.25A2.25 2.25 0 0112.75 11.5H14.5v-11h-2.75a.75.75 0 010-1.5h3.5a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75H12a.75.75 0 01-.53-.22l-.22-.22A.75.75 0 0010.72 14H5.28a.75.75 0 00-.53.22l-.22.22a.75.75 0 01-.53.22H.75a.75.75 0 01-.75-.75V1.75z"/>
+        </svg>
+        <a href="https://www.linkedin.com/in/swati-ghosh-775b02323/" target="_blank">linkedin.com/in/swati-ghosh</a>
+      </li>
+    </ul>
+
+    <div class="skills-section">
+      <h2>Skills</h2>
+      <div class="skills-badges">
+        <span class="badge">Python</span>
+        <span class="badge">SQL</span>
+        <span class="badge">Tableau</span>
+        <span class="badge">Pandas</span>
+        <span class="badge">NumPy</span>
+        <span class="badge">Matplotlib</span>
+        <span class="badge">Seaborn</span>
+        <span class="badge">Looker Studio</span>
+        <span class="badge">Excel</span>
+        <span class="badge">EDA</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <nav class="UnderlineNav">
+      <div class="UnderlineNav-item">
+        <svg viewBox="0 0 16 16">
+          <path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/>
+        </svg>
+        Repositories <span class="repo-count" id="repo-count-badge">3</span>
+      </div>
+    </nav>
+
+    <div class="repo-filter-bar">
+      <input type="text" id="repo-search" class="local-search" placeholder="Find a repository...">
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="python">Python</button>
+        <button class="filter-btn" data-filter="tableau">Tableau</button>
+      </div>
+    </div>
+
+    <div class="repo-grid" id="repo-grid">
+
+      <!-- Card 1: Loan Default -->
+      <div class="repo-card open-modal-btn"
+        data-category="python"
+        data-title="Loan Default Prediction & Risk Analytics Dashboard"
+        data-emoji="💳"
+        data-coverbg="linear-gradient(135deg, #0f2027, #1a3a4a, #1b4d3e)"
+        data-link="https://github.com/divyanshu-114/loan-defaulter-dashboard_and_data"
+        data-desc="ML-based risk analytics to predict loan defaults using a large-scale financial dataset with demographic, credit, and loan attributes. Analyzed ~$6.6B loan portfolio, identifying high-risk segments (~$675M exposure)."
+        data-tools="Python, Google Sheets">
+        <div class="card-cover-emoji" style="background: linear-gradient(135deg, #0f2027, #1a3a4a, #1b4d3e);">💳</div>
+        <div class="repo-card-body">
+          <div class="repo-header">
+            <div class="repo-title-group">
+              <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
+              <a href="#" class="repo-title">Loan Default Prediction</a>
+            </div>
+            <span class="repo-badge">Public</span>
+          </div>
+          <p class="repo-desc">ML-based risk analytics to predict loan defaults. Analyzed ~$6.6B loan portfolio, identifying high-risk segments (~$675M exposure) and key drivers.</p>
+          <div class="repo-tags">
+            <span class="topic-tag">machine-learning</span>
+            <span class="topic-tag">risk-analytics</span>
+          </div>
+          <div class="repo-footer">
+            <span><span class="lang-color lang-jupyter"></span>&nbsp;Python</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Blinkit -->
+      <div class="repo-card open-modal-btn"
+        data-category="tableau"
+        data-title="Blinkit Sales, Delivery & Customer Analytics Dashboard"
+        data-emoji="🛒"
+        data-coverbg="linear-gradient(135deg, #1a0533, #2d1b4e, #0f3460)"
+        data-link="https://github.com/SwatiGhosh121/E_G-16_Blinkit-Sales-Analysis"
+        data-desc="End-to-end analytics solution for Blinkit covering ETL, EDA, statistical analysis, and interactive Tableau dashboards using 10K+ records. Identified 62% delayed orders, peak-hour bottlenecks, and underperforming stores."
+        data-tools="Tableau, Python">
+        <div class="card-cover-emoji" style="background: linear-gradient(135deg, #1a0533, #2d1b4e, #0f3460);">🛒</div>
+        <div class="repo-card-body">
+          <div class="repo-header">
+            <div class="repo-title-group">
+              <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
+              <a href="#" class="repo-title">Blinkit Sales Analytics</a>
+            </div>
+            <span class="repo-badge">Public</span>
+          </div>
+          <p class="repo-desc">Built an end-to-end analytics solution for Blinkit using 10K+ records. Identified 62% delayed orders and operational inefficiencies through Tableau dashboards.</p>
+          <div class="repo-tags">
+            <span class="topic-tag">tableau</span>
+            <span class="topic-tag">analytics</span>
+          </div>
+          <div class="repo-footer">
+            <span><span class="lang-color lang-tableau"></span>&nbsp;Tableau</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Uber -->
+      <div class="repo-card open-modal-btn"
+        data-category="tableau"
+        data-title="Uber Trips Data Analysis & Operational Insights Dashboard"
+        data-emoji="🚗"
+        data-coverbg="linear-gradient(135deg, #0a0a1a, #1a1a3e, #2d1b00)"
+        data-link="https://github.com/SwatiGhosh121/Uber-Dashboard"
+        data-desc="Interactive analytics dashboard using 50,000+ Uber trip records to analyse travel patterns, operational efficiency, and pricing behaviour. 2-page Tableau dashboard covering KPIs, demand trends, cancellations, and fare patterns."
+        data-tools="Tableau, Python">
+        <div class="card-cover-emoji" style="background: linear-gradient(135deg, #0a0a1a, #1a1a3e, #2d1b00);">🚗</div>
+        <div class="repo-card-body">
+          <div class="repo-header">
+            <div class="repo-title-group">
+              <svg viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
+              <a href="#" class="repo-title">Uber Trips Dashboard</a>
+            </div>
+            <span class="repo-badge">Public</span>
+          </div>
+          <p class="repo-desc">Interactive dashboard from 50,000+ Uber trip records covering travel patterns, pricing behaviour, cancellations, and city-wise operational efficiency.</p>
+          <div class="repo-tags">
+            <span class="topic-tag">tableau</span>
+            <span class="topic-tag">data-analysis</span>
+          </div>
+          <div class="repo-footer">
+            <span><span class="lang-color lang-tableau"></span>&nbsp;Tableau</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="no-results" id="no-results-msg">No repositories match your search or filter.</div>
+    </div>
+
+    <!-- EDUCATION SECTION -->
+    <div class="edu-section">
+      <h2>
+        <svg viewBox="0 0 16 16">
+          <path d="M1.5 8.5a.5.5 0 01.5-.5h11.5a.5.5 0 010 1H2a.5.5 0 01-.5-.5zm0-3A.5.5 0 012 5h11.5a.5.5 0 010 1H2a.5.5 0 01-.5-.5zM2 11a.5.5 0 000 1h8a.5.5 0 000-1H2z"/>
+        </svg>
+        Education
+      </h2>
+      <div class="edu-item">
+        <div>
+          <div class="edu-name">Bachelor of Technology (Artificial Intelligence)</div>
+          <div class="edu-school">Newton School of Technology, Rishihood University</div>
+          <div class="edu-year">2024 – 2028</div>
+        </div>
+        <div class="edu-grade">CGPA: 6.4/10</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-name">Intermediate (Class XII)</div>
+          <div class="edu-school">Surendranath Centenary School, Ranchi</div>
+          <div class="edu-year">2023 – 2024</div>
+        </div>
+        <div class="edu-grade">74%</div>
+      </div>
+      <div class="edu-item">
+        <div>
+          <div class="edu-name">Matriculation (Class X)</div>
+          <div class="edu-school">PVSS DAV Public School, JMT</div>
+          <div class="edu-year">2021 – 2022</div>
+        </div>
+        <div class="edu-grade">84%</div>
+      </div>
+    </div>
+
+
+
+  </main>
+</div>
+
+<footer class="site-footer">
+  <p>&copy; <span id="current-year"></span> Swati Ghosh. All rights reserved.</p>
+  <div style="margin-top: 8px;">
+    <a href="https://www.linkedin.com/in/swati-ghosh-775b02323/" target="_blank">LinkedIn</a>
+    <a href="https://github.com/SwatiGhosh121" target="_blank">GitHub</a>
+    <a href="https://www.kaggle.com/swatighosh121" target="_blank">Kaggle</a>
+    <a href="mailto:ghshswt@gmail.com">Contact</a>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title" id="m-title">Project Title</div>
+      <button class="close-btn" id="close-modal">
+        <svg viewBox="0 0 16 16">
+          <path d="M3.72 3.72a.75.75 0 011.06 0L8 6.94l3.22-3.22a.75.75 0 111.06 1.06L9.06 8l3.22 3.22a.75.75 0 11-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 01-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 010-1.06z"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div id="m-cover" class="card-cover-emoji modal-cover" style="border-radius:6px; border:1px solid var(--border-color); margin-bottom:16px; height:180px;"></div>
+      <p class="modal-desc" id="m-desc">Full description goes here.</p>
+      <p class="modal-tools" id="m-tools"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="cancel-modal">Cancel</button>
+      <a href="#" target="_blank" class="btn-primary" id="m-link">View Repository</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Year
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+
+  // Filter & search
+  const cards = document.querySelectorAll('.repo-card');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const searchInput = document.getElementById('repo-search');
+  const noResults = document.getElementById('no-results-msg');
+  const repoCountBadge = document.getElementById('repo-count-badge');
+
+  let currentFilter = 'all';
+
+  function updateCards() {
+    const q = searchInput.value.toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const cat = card.dataset.category;
+      const title = card.dataset.title.toLowerCase();
+      const desc = card.dataset.desc.toLowerCase();
+      const matchFilter = currentFilter === 'all' || cat === currentFilter;
+      const matchSearch = !q || title.includes(q) || desc.includes(q);
+      const show = matchFilter && matchSearch;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    noResults.style.display = visible === 0 ? 'block' : 'none';
+    repoCountBadge.textContent = visible;
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      updateCards();
+    });
+  });
+  searchInput.addEventListener('input', updateCards);
+
+  // Modal
+  const modal = document.getElementById('modal');
+  const mTitle = document.getElementById('m-title');
+  const mCover = document.getElementById('m-cover');
+  const mDesc = document.getElementById('m-desc');
+  const mTools = document.getElementById('m-tools');
+  const mLink = document.getElementById('m-link');
+
+  document.querySelectorAll('.open-modal-btn').forEach(card => {
+    card.addEventListener('click', () => {
+      mTitle.textContent = card.dataset.title;
+      mCover.textContent = card.dataset.emoji;
+      mCover.style.background = card.dataset.coverbg;
+      mDesc.textContent = card.dataset.desc;
+      mTools.innerHTML = '<strong>Tools:</strong> ' + card.dataset.tools;
+      mLink.href = card.dataset.link;
+      modal.classList.add('open');
+    });
+  });
+
+  document.getElementById('close-modal').addEventListener('click', () => modal.classList.remove('open'));
+  document.getElementById('cancel-modal').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+  // Contribution graph
+  const graphEl = document.getElementById('graph-squares');
+  const levels = [0, 1, 2, 3, 4];
+  let totalContribs = 0;
+  for (let w = 0; w < 52; w++) {
+    const week = document.createElement('div');
+    week.className = 'graph-week';
+    for (let d = 0; d < 7; d++) {
+      const day = document.createElement('div');
+      const lvl = Math.random() < 0.45 ? 0 : levels[Math.floor(Math.random() * 4) + 1];
+      day.className = 'graph-day' + (lvl > 0 ? ' level-' + lvl : '');
+      if (lvl > 0) totalContribs += lvl * 2;
+      week.appendChild(day);
+    }
+    graphEl.appendChild(week);
+  }
+  document.getElementById('contrib-title').textContent = totalContribs + ' contributions in the last year';
+</script>
+
+</body>
+</html>
